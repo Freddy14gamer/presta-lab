@@ -1,0 +1,16 @@
+CREATE TABLE IF NOT EXISTS equipment (
+    code VARCHAR(24) PRIMARY KEY,
+    label VARCHAR(80) NOT NULL,
+    borrower VARCHAR(40),
+    due DATE,
+    version BIGINT NOT NULL DEFAULT 0,
+    CONSTRAINT complete_loan CHECK ((borrower IS NULL) = (due IS NULL))
+);
+CREATE TABLE IF NOT EXISTS loan_event (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    code VARCHAR(24) NOT NULL,
+    operation VARCHAR(12) NOT NULL,
+    borrower VARCHAR(40) NOT NULL,
+    occurred TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP NOT NULL
+);
+CREATE INDEX IF NOT EXISTS timeline ON loan_event(code, id);
